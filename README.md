@@ -1,152 +1,115 @@
 # AI for Anti-Money Laundering
 
 ## Overview
-This project explores how machine learning techniques can be used to detect suspicious financial transactions related to money laundering.
 
-The notebook performs exploratory data analysis (EDA), visualizes transaction patterns, addresses class imbalance, and evaluates machine learning models for identifying potentially illicit transactions.
+This project applies machine learning techniques to detect potential money-laundering activity in financial transaction data. The objective is to build models that distinguish **suspicious transactions from legitimate ones**, improving upon traditional rule-based monitoring systems.
 
-The goal is to demonstrate how AI can support **transaction monitoring systems in Anti-Money Laundering (AML)** by improving detection of suspicious activities.
+Anti-money laundering (AML) systems traditionally rely on static rules, which often generate large numbers of false positives and may fail to detect complex laundering patterns. Machine learning offers a data-driven approach that can identify behavioural anomalies and hidden transaction patterns in large financial datasets.
+
+This project explores how supervised and unsupervised machine learning models can detect suspicious financial activity.
+
+---
+
+## Problem Statement
+
+Financial institutions process millions of transactions daily. Among these, a small fraction may involve **illicit financial activity such as money laundering**.
+
+The goal of this project is to:
+
+- identify suspicious transaction patterns
+- reduce false positives compared to rule-based detection
+- evaluate the effectiveness of machine learning models for AML detection
 
 ---
 
 ## Dataset
 
-This project uses a **synthetic AML transaction monitoring dataset** available on Kaggle:
+The analysis uses a **synthetic financial transaction dataset** designed to simulate real-world banking activity.
 
-Dataset:  
-`berkanoztas/synthetic-transaction-monitoring-dataset-aml`
+The dataset includes information such as:
 
-The dataset is automatically downloaded in the notebook using `kagglehub`.
+- transaction timestamp
+- sending and receiving institutions
+- payment amount
+- transaction currency
+- payment type
 
-The dataset contains transaction-level information such as:
-
-- Transaction date
-- Transaction amount
-- Payment type
-- Transaction labels indicating potential laundering activity (`Is_laundering`)
-
-The dataset is **highly imbalanced**, reflecting real-world AML detection challenges where suspicious transactions are rare.
+The dataset contains both **legitimate and suspicious transactions**, enabling the training and evaluation of classification models.
 
 ---
 
-## Project Workflow
+## Methodology
 
-### 1. Data Import
-- Import required Python libraries
-- Download dataset from Kaggle
-- Load transaction data into a Pandas dataframe
+The project follows a typical machine learning workflow:
 
-### 2. Exploratory Data Analysis (EDA)
+### 1. Data Preprocessing
 
-Initial analysis of the transaction data including:
+- data cleaning
+- feature selection
+- handling missing values
+- scaling numerical features
 
-- Class distribution of suspicious vs normal transactions
-- Transaction trends over time
-- Distribution of suspicious transaction amounts
-- Suspicious transactions by payment type
+### 2. Exploratory Data Analysis
 
-Visualizations include:
-- Pie charts
-- Time series plots
-- Scatter plots
-- Aggregated transaction analyses
+- transaction distribution analysis
+- identification of anomalous transaction values
+- correlation analysis
 
-### 3. Data Preparation
+### 3. Model Development
 
-Key preprocessing steps include:
+Machine learning models are trained to classify transactions as **suspicious or legitimate**.
 
-- Converting transaction dates to datetime
-- Removing invalid or missing timestamps
-- Preparing data for machine learning models
+Models explored include:
 
-### 4. Handling Class Imbalance
+- Random Forest
+- Gradient Boosting / XGBoost
+- other classification models
 
-Because suspicious transactions are rare, the notebook applies:
+### 4. Model Evaluation
 
-- **Random Oversampling** using `imblearn`
-
-This helps prevent the model from being biased toward the majority class.
-
-### 5. Model Evaluation
-
-Model performance is evaluated using multiple metrics:
+Models are evaluated using metrics such as:
 
 - Accuracy
 - Precision
 - Recall
-- ROC AUC
-- Precision–Recall AUC
-- Confusion matrix
+- F1 Score
+- ROC-AUC
 
-These metrics are important in AML contexts where **false negatives (missed suspicious transactions)** can be particularly costly.
+These metrics help assess how well the model identifies suspicious activity while limiting false positives.
+
+---
+
 
 ---
 
 ## Technologies Used
 
-The project uses the following Python libraries:
-
-- pandas  
-- numpy  
-- matplotlib  
-- seaborn  
-- scikit-learn  
-- imbalanced-learn  
-- scipy  
-- kagglehub  
+- Python  
+- Pandas  
+- NumPy  
+- Scikit-learn  
+- Matplotlib  
+- Jupyter Notebook  
 
 ---
 
-## Installation
+## Key Insights
 
-Clone the repository:
+The project demonstrates that machine learning models can detect **complex behavioural patterns in transaction data** that may not be captured by static AML rules.
 
-```bash
-git clone https://github.com/yourusername/aml-ai-project.git
-cd aml-ai-project
-```
+Such approaches can help financial institutions:
 
-Install dependencies:
-
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn scipy kagglehub
-```
+- detect suspicious activity earlier
+- reduce manual review workload
+- improve compliance monitoring systems
 
 ---
 
-## Running the Notebook
+## Future Improvements
 
-Start Jupyter Notebook:
+Possible extensions include:
 
-```bash
-jupyter notebook
-```
-
-Open the notebook:
-
-```
-AI for Anti-Money Laundering.ipynb
-```
-
-Run the cells sequentially.
-
-The dataset will automatically download from Kaggle the first time the notebook runs.
-
----
-
-## Key AML Challenges Demonstrated
-
-This project illustrates several real-world AML challenges:
-
-- Extreme **class imbalance**
-- Large volumes of transactions
-- Detecting suspicious patterns in noisy data
-- Trade-offs between false positives and false negatives
-
----
-
-## Disclaimer
-
-The dataset used in this project is **synthetic** and does not contain real financial transaction data.
-
-This notebook is intended for **educational and experimental purposes only** and should not be used as a production AML detection system.
+- graph-based analysis of transaction networks
+- anomaly detection models
+- deep learning approaches
+- real-time AML monitoring systems
